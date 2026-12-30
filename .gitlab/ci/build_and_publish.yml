@@ -39,6 +39,11 @@ prepare-vars:
 build-and-publish-live-iso_amd64:
   stage: build_and_publish_amd64
   allow_failure: false
+  # A build downloads about 2,000 packages; apt doesn't recover from every
+  # dropped connection, so try once more from scratch.
+  retry:
+    max: 1
+    when: script_failure
   tags:
     - leios-image-builder-amd64
 
@@ -71,6 +76,11 @@ build-and-publish-live-iso_amd64:
 build-and-publish-live-iso_arm64:
   stage: build_and_publish_arm64
   allow_failure: false
+  # A build downloads about 2,000 packages; apt doesn't recover from every
+  # dropped connection, so try once more from scratch.
+  retry:
+    max: 1
+    when: script_failure
   tags:
     - leios-image-builder-amd64
 
