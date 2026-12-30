@@ -1,0 +1,16 @@
+#!/bin/sh
+
+set -e
+
+# live-build replaces /etc/os-release with a copy of Debian's file while it
+# bootstraps the image, so the image and systems installed from it would call
+# themselves Debian. Make it the usual link again: /usr/lib/os-release is the
+# LeiOS version (leios.system.branding-meta-files).
+
+ln -sfn ../usr/lib/os-release /etc/os-release
+
+if ! grep -qE '^NAME="?LeiOS' /etc/os-release; then
+	echo "ERROR: /etc/os-release is not the LeiOS version:" >&2
+	cat /etc/os-release >&2
+	exit 1
+fi
