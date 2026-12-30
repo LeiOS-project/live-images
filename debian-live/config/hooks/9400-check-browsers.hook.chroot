@@ -1,0 +1,23 @@
+#!/bin/sh
+
+set -e
+
+# Fail the build if the image has another graphical web browser than Firefox
+# Developer Edition, e.g. because a package recommends a new one
+# (config/archives/browsers.pref.chroot blocks the known ones).
+
+is_installed() {
+	dpkg-query -W -f '${Status}' "$1" 2>/dev/null | grep -q ' installed$'
+}
+
+if ! is_installed firefox-devedition; then
+	echo "ERROR: firefox-devedition is not installed" >&2
+	exit 1
+fi
+
+for package in firefox firefox-esr konqueror konq-plugins chromium epiphany-browser falkon; do
+	if is_installed "$package"; then
+		echo "ERROR: $package is in the image, see config/archives/browsers.pref.chroot" >&2
+		exit 1
+	fi
+done

@@ -3,8 +3,10 @@
 # the LeiOS live image; Calamares removes it from installed systems
 # (shellprocess@leios-live-cleanup).
 
-# Keep the session's display: Wayland (Plasma's default) or X11.
-ENV_TO_KEEP=WAYLAND_DISPLAY,XDG_RUNTIME_DIR,XDG_SESSION_TYPE,XDG_CURRENT_DESKTOP,DISPLAY,XAUTHORITY,QT_QPA_PLATFORM,LANG,LANGUAGE
+# Keep the session's display: Wayland (Plasma's default) or X11. XDG_CONFIG_DIRS
+# has the LeiOS defaults for KDE, so the installer gets the dark LeiOS colours
+# instead of Breeze's light ones.
+ENV_TO_KEEP=WAYLAND_DISPLAY,XDG_RUNTIME_DIR,XDG_SESSION_TYPE,XDG_CURRENT_DESKTOP,DISPLAY,XAUTHORITY,QT_QPA_PLATFORM,XDG_CONFIG_DIRS,LANG,LANGUAGE
 
 # Like Debian's live images: Calamares' partitioning must not see the live
 # system's /etc/fstab (the overlay root), so move it aside while it runs.

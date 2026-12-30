@@ -1,0 +1,10 @@
+Explanation: LeiOS ships Firefox Developer Edition (leios.list.chroot) as its
+Explanation: only web browser. Other browsers would only come in as
+Explanation: recommendations of task-desktop, kde-standard, kde-baseapps,
+Explanation: webext-plasma-browser-integration and libreoffice-help-en-us. All
+Explanation: alternatives must be listed, as apt otherwise picks the next one.
+Explanation: This file is only used during the build (.chroot suffix), so users
+Explanation: can install any of these. 9400-check-browsers checks the result.
+Package: firefox firefox-esr konqueror konq-plugins chromium epiphany-browser
+Pin: release *
+Pin-Priority: -1
