@@ -103,9 +103,17 @@ build-and-publish-live-iso_arm64:
 # Rebuild and deploy the website, whose download page offers the newest image
 # in the package registry (it reads the registry while the site is generated).
 # Starts as soon as the amd64 image is published.
-update-website:
+update-website_amd64:
   stage: update_website
   needs: ["build-and-publish-live-iso_amd64"]
+  trigger:
+    project: LeiOS/Website
+    branch: main
+
+# The arm64 image is finished some hours after the amd64 one.
+update-website_arm64:
+  stage: update_website
+  needs: ["build-and-publish-live-iso_arm64"]
   trigger:
     project: LeiOS/Website
     branch: main
