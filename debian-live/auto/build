@@ -1,5 +1,7 @@
-#!/bin/sh
+#!/bin/bash
 
-set -e
+# pipefail: without it, a failed build would end with the exit code of tee (0),
+# and the pipeline would pass without an image.
+set -eo pipefail
 
 lb build noauto "${@}" 2>&1 | tee build.log
