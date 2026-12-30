@@ -18,11 +18,19 @@ export class PublishingService {
         }
     }
 
-    async run() {
+    /** @param requireImage Fail if the build left no ISO. */
+    async run(requireImage = false) {
 
         for (const arch of this.architectures) {
 
-            const files = await this.checkFiles(await fs_readdir(path.join(this.basePath, "tmp", "build")), arch);
+            const buildFiles = await fs_readdir(path.join(this.basePath, "tmp", "build"));
+
+            // Checked on the built files: checkFiles() leaves out the ones that are already uploaded.
+            if (requireImage && !buildFiles.some((file) => file.endsWith(`-${arch}.hybrid.iso`))) {
+                throw new Error(`The build produced no image for architecture ${arch}.`);
+            }
+
+            const files = await this.checkFiles(buildFiles, arch);
 
             if (Object.keys(files).length === 0) {
                 console.log("No new files to upload for architecture:", arch);

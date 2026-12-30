@@ -69,7 +69,7 @@ export class BuildAndPublishCMD extends CLIBaseCommand<typeof args> {
 
         const service = new PublishingService("auto", args.flags.architecture, basePath ?? ".");
         try {
-            await service.run();
+            await service.run(true);
         } catch (err) {
             console.error("Error during publishing:", err);
             await Utils.removeTMPBuildDir(basePath);
